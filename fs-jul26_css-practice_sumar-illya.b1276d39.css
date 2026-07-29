@@ -1,0 +1,134 @@
+:root {
+  --rank-color: #8b0000;
+  --name-color: #2f4f4f;
+  --background-color: #eee;
+  --column-size: 2;
+}
+
+.page, .page__body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.page__body {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 0 200px;
+  display: flex;
+}
+
+.people {
+  grid-template-columns: repeat(var(--column-size), 1fr);
+  cursor: pointer;
+  gap: 40px 30px;
+  max-width: 430px;
+  display: grid;
+}
+
+@media (width >= 1000px) {
+  .people {
+    --column-size: 4;
+    max-width: 890px;
+  }
+}
+
+.people .person {
+  width: 200px;
+  transition: transform 1s;
+  position: relative;
+}
+
+.people .person:before {
+  content: "";
+  background-color: var(--background-color);
+  z-index: -1;
+  opacity: 0;
+  visibility: hidden;
+  border-radius: 12px;
+  transition: opacity 1s, visibility 1s;
+  position: absolute;
+  inset: -12px;
+}
+
+.people .person:hover .extra {
+  opacity: 1;
+  visibility: visible;
+}
+
+.people .person:hover .photo__img {
+  border-radius: 25%;
+}
+
+.people .person:hover:before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.people .person:hover {
+  z-index: 10;
+  transform: scale(1.2);
+}
+
+.photo {
+  position: relative;
+}
+
+.photo__img {
+  object-fit: cover;
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+}
+
+.rank {
+  width: 32px;
+  height: 32px;
+  letter-spacing: 0%;
+  text-align: center;
+  color: var(--rank-color);
+  background-color: #fff;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 100%;
+  display: flex;
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+}
+
+.details {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.details .name {
+  letter-spacing: 0%;
+  text-align: center;
+  color: var(--name-color);
+  font-family: Arial;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+}
+
+.details .extra {
+  opacity: 0;
+  visibility: hidden;
+  letter-spacing: 0%;
+  text-align: center;
+  font-family: Arial;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  transition: opacity .2s, visibility .2s;
+}
+/*# sourceMappingURL=fs-jul26_css-practice_sumar-illya.b1276d39.css.map */
